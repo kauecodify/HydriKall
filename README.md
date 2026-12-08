@@ -2,7 +2,7 @@
 
 <img width="1344" height="756" alt="image_93aa8a3f" src="https://github.com/user-attachments/assets/d31a1dad-906e-45f5-9dbe-b40ad6c22622" />
 
-O **HydroFlux-Edge** é uma arquitetura ciberfísica e de software embarcado projetada para controle autônomo de estações elevatórias modulares instaladas em canais de drenagem urbana, galerias pluviais e bueiros críticos. O sistema detecta a elevação súbita da lâmina d'água e aciona bombas de recalque de alta vazão para transferir o volume excedente para reservatórios de amortecimento (piscinões) ou galerias tronco antes que o transbordamento atinja as vias públicas.
+O **HydriKall** é uma arquitetura ciberfísica e de software embarcado projetada para controle autônomo de estações elevatórias modulares instaladas em canais de drenagem urbana, galerias pluviais e bueiros críticos. O sistema detecta a elevação súbita da lâmina d'água e aciona bombas de recalque de alta vazão para transferir o volume excedente para reservatórios de amortecimento (piscinões) ou galerias tronco antes que o transbordamento atinja as vias públicas.
 
 ---
 
