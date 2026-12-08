@@ -1,0 +1,12 @@
+flowchart LR
+    S["Sensores (4-20 mA / DI)"] --> F["FB_SensorFilter"] --> H["FB_NivelHisterese"]
+    H --> SM["FB_Estados EST-0..5"] --> R["FB_RampaVFD"] --> V["VFD-101 -> M-101"]
+    SM --> T["FB_Telemetria (JSON 1/5 s)"]
+    T --> B["Buffer circular 7 dias"]
+    B -->|LoRaWAN| GW1["Gateway"]
+    B -->|LTE-M| GW1
+    GW1 -->|MQTT QoS1 TLS| BR["Broker EMQX"]
+    BR --> TS["TimescaleDB"]
+    TS --> RD["Motor de regras R1-R6"]
+    RD -->|SET-QMAX TTL 15 min| SM
+    TS --> PN["Painel COC / preditivo"]

@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant CH as Chuva/Canal
+    participant CLP as CLP (borda)
+    participant BOM as Bomba/VFD
+    participant NUV as Nuvem (broker/regras)
+    participant COC as COC
+    CH->>CLP: nivel sobe >= 1,20 m (dh/dt > limiar)
+    CLP->>CLP: EST-1 pre-check (grade, tensao, sensores)
+    CLP->>BOM: EST-2 rampa 0 -> f_op em 15 s
+    BOM-->>CLP: corrente e FIT-101 confirmam vazao
+    CLP->>NUV: telemetria MQTT QoS1 (1 amostra/5 s)
+    NUV->>NUV: regras R1-R6 avaliam galeria/piscinao
+    alt Galeria < 60%
+        NUV->>CLP: SET-QMAX = 1,13 m3/s (TTL 15 min)
+    else Galeria > 85%
+        NUV->>CLP: SET-QMAX limitado (f_max = 30 Hz) + AL-05
+        NUV->>COC: alarme AL-05
+    end
+    CH->>CLP: nivel < 0,80 m (histerese)
+    CLP->>BOM: EST-4 desaceleracao 20 s (golpe controlado)
+    CLP->>NUV: estado EST-0

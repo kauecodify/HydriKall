@@ -1,0 +1,20 @@
+flowchart TB
+    subgraph SITES["Estacoes HYDRIKALL (multi-canal)"]
+        E1["Site ALPHA (canal 1)"] --- E2["Site BRAVO (canal 2)"] --- E3["Site CHARLIE (canal N)"]
+    end
+    subgraph EDGE["Borda"]
+        GW["Gateway LoRaWAN + LTE-M failover"]
+    end
+    E1 & E2 & E3 -->|MQTT QoS1 TLS mutuo X.509| LB["Broker EMQX cluster"]
+    LB --> ING["Servico de ingestao (rate limit, validacao)"]
+    ING --> TSDB[("TimescaleDB hypertable<br/>bruto 180 d / 1 min 2 a / 1 h 10 a")]
+    TSDB --> REG["Motor de regras R1-R6"]
+    TSDB --> PRED["Painel preditivo (ISO 10816, tendencias)"]
+    REG -->|SET-QMAX TTL 15 min| LB --> E1 & E2 & E3
+    subgraph SERV["Servicos de apoio"]
+        API["API OpenAPI (OAuth2)"] --- AUD[("audit_log")]
+        OTA["OTA assinado com rollback"] --- PKI["PKI + Vault/KMS ${VAR}"]
+    end
+    API --> TSDB
+    COC["COC municipal (dashboards)"] --> API
+    DC["Defesa Civil"] --> COC

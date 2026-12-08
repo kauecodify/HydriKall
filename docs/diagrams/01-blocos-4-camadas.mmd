@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph L1["Camada 1 - FISICA"]
+        GR["Grade inclinada 60 graus, 25 mm"] --> TRU["Pre-triturador lateral"]
+        TRU --> BOM["Bomba submersivel axial helicoidal 132 kW IP68"]
+        BOM --> RET["Valvula de retencao"] --> GAL["Duto DN800 -> Galeria subterranea"]
+        LED["LEDs status IP67"] -.-> BOM
+    end
+    subgraph L2["Camada 2 - CONTROLE DE BORDA"]
+        CLP["CLP IEC 61131-3 (EST-0 a EST-5)"] --- VFD["VFD 132 kVA"]
+        SEN["LT-101, LT-102, LSH/LSL, PT-101, FIT-101, VT-101, TT-101/102, MT-101"] --> CLP
+        BAT["LiFePO4 48V/200Ah + ATS"] --> CLP
+    end
+    subgraph L3["Camada 3 - COMUNICACAO"]
+        LOR["LoRaWAN"] <--> FO["Failover automatico"] <--> LTE["LTE-M/4G"]
+        BUF["Buffer local 7 dias"] --> LOR
+    end
+    subgraph L4["Camada 4 - ORQUESTRACAO CENTRAL"]
+        MQ["Broker MQTT TLS mutuo"] --> TS["TimescaleDB"]
+        TS --> RULES["Motor de regras R1-R6"]
+        RULES --> API["API + Painel preditivo + OTA"]
+    end
+    CLP <--> FO
+    RULES -->|SET-QMAX| CLP

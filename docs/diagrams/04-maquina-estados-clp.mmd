@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> EST0_STANDBY
+    EST0_STANDBY --> EST1_PRECHECK : nivel >= 1,20 m OU dh/dt > limiar OU LSH-101
+    EST1_PRECHECK --> EST5_FAULT : falha (grade, tensao, sensor)
+    EST1_PRECHECK --> EST2_RAMPUP : pre-check OK
+    EST2_RAMPUP --> EST3_PUMPING : f >= f_op e corrente nominal
+    EST2_RAMPUP --> EST5_FAULT : sobrecorrente/PTC
+    EST3_PUMPING --> EST4_COOLDOWN : nivel < 0,80 m (histerese) OU SET-QMAX = 0
+    EST3_PUMPING --> EST5_FAULT : AL-02/AL-03/AL-04 zona D
+    EST4_COOLDOWN --> EST0_STANDBY : rampa 20 s concluida
+    EST4_COOLDOWN --> EST1_PRECHECK : nivel volta >= 1,20 m
+    EST5_FAULT --> EST0_STANDBY : ACK local + falha eliminada
+    EST5_FAULT : LEDs vermelhos + sirene + AL-xx
+    EST0_STANDBY : VFD 0 Hz, monitora nivel e dh/dt
+    EST1_PRECHECK : pulso do triturador, verifica sanidade
+    EST2_RAMPUP : 0 -> f_op em 15 s
+    EST3_PUMPING : PID de nivel, respeita SET-QMAX
+    EST4_COOLDOWN : desaceleracao 20 s (golpe controlado)
