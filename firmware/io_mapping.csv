@@ -1,0 +1,25 @@
+tag,description,io_type,signal,range,unit,redundancy,terminal,module,plc_address
+LT-101,Level radar FMCW (canal),AI,4-20 mA,0-10.0,m,sim (LT-102 + boias),X1:1,AI-01,%IW64
+LT-102,Hydrostatic pressure level,AI,4-20 mA,0-10.0,m,sim (LT-101 + boias),X1:3,AI-01,%IW66
+PT-101,Discharge pressure,AI,4-20 mA,0-2.5,bar,nao,X1:5,AI-01,%IW68
+FIT-101,Discharge flow (magmeter),AI,4-20 mA,0-2.0,m3/s,nao,X1:7,AI-01,%IW70
+VT-101,Vibration upper bearing,AI,4-20 mA,0-50,mm/s,nao,X1:9,AI-01,%IW72
+TT-101,Stator temperature (PT100 3f),AI,PT100,-20..150,C,nao,X1:11,AI-02,%IW76
+TT-102,Oil chamber temperature (PT100 3f),AI,PT100,-20..120,C,nao,X1:14,AI-02,%IW78
+LSH-101,Float level high (fail-safe),DI,dry contact,na,na,nao,X2:1,DI-01,%IX0.0
+LSL-101,Float level low (dry-run protection),DI,dry contact,na,na,nao,X2:2,DI-01,%IX0.1
+MT-101,Oil chamber moisture sensor,DI,dry contact,na,na,nao,X2:3,DI-01,%IX0.2
+ZSO-101,Shredder free / jam indication,DI,dry contact,na,na,nao,X2:4,DI-01,%IX0.3
+S1-E-STOP,Emergency stop local + remote,DI,NC contact,na,na,nao,X2:5,DI-01,%IX0.4
+SEL-AUTO,Selector AUTO/MANUAL,DI,dry contact,na,na,nao,X2:6,DI-01,%IX0.5
+DI-MAINS,Utility power failure,DI,dry contact,na,na,nao,X2:7,DI-01,%IX0.6
+DI-DOOR,QDF door open,DI,dry contact,na,na,nao,X2:8,DI-01,%IX0.7
+DO-K101,Main contactor VFD path,DO,relay 230 VAC,na,na,nao,X3:1,DO-01,%QX0.0
+DO-K102,Bypass contactor (manual),DO,relay 230 VAC,na,na,nao,X3:2,DO-01,%QX0.1
+DO-TRIT,Shredder motor contactor,DO,relay 230 VAC,na,na,nao,X3:3,DO-01,%QX0.2
+DO-LED,Status LED string (EST-x),DO,12/24 VDC,na,na,nao,X3:4,DO-01,%QX0.3
+DO-BUZZ,Local alarm buzzer,DO,24 VDC,na,na,nao,X3:5,DO-01,%QX0.4
+DO-SIREN,Siren (failure not silent),DO,24 VDC,na,na,nao,X3:6,DO-01,%QX0.5
+AO-VFD,VFD frequency reference,AO,4-20 mA,0-60,Hz,nao,X4:1,AO-01,%QW80
+COM-VFD,VFD Modbus RTU (status/current),COM,Modbus RTU,na,na,nao,X5:1,COM-01,%MB10
+COM-GW,Gateway LoRaWAN/LTE-M (telemetry),COM,Modbus TCP,na,na,sim (dual link),X5:2,COM-01,%MB100

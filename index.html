@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYDRIKALL — Memorando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ouro:#c9a227; --ouro-claro:#e6c86a; --vermelho:#8b0f14; --vermelho-escuro:#5a090c;
+    --pergaminho:#140b0b;
+  }
+  html,body{height:100%}
+  body{
+    margin:0; background:radial-gradient(ellipse at 50% 0%, #241313 0%, var(--pergaminho) 60%, #0a0505 100%);
+    color:var(--ouro); display:flex; align-items:center; justify-content:center;
+    font-family:"IM Fell English", Georgia, serif;
+  }
+  .memorando{
+    max-width:34rem; padding:3rem 2.6rem; margin:2rem 1rem;
+    border:1px solid var(--ouro); outline:1px solid rgba(201,162,39,.35); outline-offset:6px;
+    background:linear-gradient(180deg, rgba(139,15,20,.10), rgba(139,15,20,.03));
+    box-shadow:0 0 60px rgba(201,162,39,.08);
+    text-align:center;
+  }
+  h1{
+    font-family:"UnifrakturMaguntia", serif; font-weight:400;
+    color:var(--ouro-claro); font-size:2.6rem; margin:0 0 .4rem; letter-spacing:.06em;
+  }
+  .sub{color:var(--vermelho); font-style:italic; font-size:.95rem; margin-bottom:2rem; letter-spacing:.12em; text-transform:uppercase}
+  hr{border:0; border-top:1px solid rgba(201,162,39,.4); margin:1.6rem 0}
+  p{color:var(--ouro); line-height:1.75; font-size:1.02rem; margin:.9rem 0}
+  .rubrica{color:var(--vermelho); font-style:italic}
+  .fim{font-family:"UnifrakturMaguntia", serif; color:var(--vermelho-escuro); font-size:1.4rem; margin-top:2rem}
+  a{color:var(--ouro-claro)}
+</style>
+</head>
+<body>
+  <main class="memorando">
+    <h1>HYDRIKALL</h1>
+    <div class="sub">Memorando &middot; Estação de Bombeamento Vertical</div>
+    <p><span class="rubrica">Objeto:</span> torre compacta de bombeamento, assentada no leito dos canais urbanos, que capta as águas da chuva antes do transbordamento e as lança, pressurizadas, às galerias subterrâneas.</p>
+    <p><span class="rubrica">Virtudes:</span> opera sem a nuvem, vigia-se por si, alterna-se entre dois laços de comunicação, resiste à energia faltante por meia hora e jamais falha em silêncio.</p>
+    <hr>
+    <p><span class="rubrica">Fins:</span> desalagar vias, hospitais e habitações; poupar a cidade do caos das enchentes.</p>
+    <p class="rubrica">A documentação de engenharia completa — do cálculo hidráulico à operação — encontra-se neste repositório.</p>
+    <p class="fim">Fiat aqua ducta, non inundata.</p>
+  </main>
+</body>
+</html>

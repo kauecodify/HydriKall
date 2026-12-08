@@ -1,0 +1,10 @@
+flowchart TB
+    CONC["Rede concessionaria 380 V 60 Hz"] --> SG["Chave seccionadora + Disjuntor geral 250 A Icu >= 25 kA"]
+    SG --> DR["DDR 4P 300 mA seletivo"] --> DPS["DPS classe I + II"] --> QDF["Quadro QDF IP54"]
+    QDF --> K101["Contator K-101"] --> VFD["VFD-101 132 kVA filtro du/dt"] --> M101["Motor M-101 132 kW IP68"]
+    QDF --> K102["Bypass K-102 partida direta MANUAL (intertravado)"] --> M101
+    QDF --> CHG["Carregador 48 V cc"] --> BAT["Banco LiFePO4 48 V 200 Ah"] --> ATS["ATS cc"] --> CLP["CLP + radios"]
+    QDF --> F24["Fonte 24 V cc redundante 1+1"] --> COM["Circuito de comando + IHM"]
+    E1["Malha TN-S: barra PE + 4 hastes (R <= 10 ohm)"] -.equipotencializacao.-> QDF
+    E1 -.-> M101
+    S1["S1 emergencia (Cat. 0)"] --> K101

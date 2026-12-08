@@ -1,0 +1,48 @@
+# HYDRIKALL - Motor de regras de intertravamento multi-canal
+# Fronteira: SET-QMAX enviado ao CLP com TTL; borda expira em 15 min.
+version: 1
+globals:
+  gallery_level_tag: NIVEL_GALERIA
+  pond_level_tag: NIVEL_PISCINAO
+  qnom_m3s: 1.13
+  setpoint_ttl: 15m
+  thresholds:
+    gallery_ok_max: 0.60      # fracao da altura util
+    gallery_sat_min: 0.85
+    pond_high: 0.90
+    rain_forecast_trigger_mm_h: 50.0
+channels:
+  - site: alpha
+    priority: 1              # 1 = critico (ex.: hospital)
+    qnom_m3s: 1.13
+  - site: bravo
+    priority: 2
+    qnom_m3s: 1.13
+rules:
+  - id: R1
+    when: gallery_level < 0.60
+    then: {set_qmax: qnom, for_all: true}
+  - id: R2
+    when: gallery_level >= 0.60 and gallery_level <= 0.85
+    then:
+      set_qmax: qnom * (priority / max_priority) * (0.85 - gallery_level) / 0.25
+      min_fraction_of_qnom: 0.50
+  - id: R3
+    when: gallery_level > 0.85
+    then: {f_max_hz: 30, alarm: AL-05, notify: [coc, basin_agency]}
+  - id: R4
+    when: pond_level > 0.90
+    then: {redirect_discharge: true, alarm: AL-04, notify: [civil_defense]}
+  - id: R5
+    when: rain_forecast_1h > 50.0
+    then: {pre_position: EST-1, empty_ponds: true}
+  - id: R6
+    when: channel.priority == 1 and gallery_capacity_available
+    ensure: {set_qmax_min_fraction: 0.50}
+failsafe:
+  cloud_unavailable: use_local_default_qnom
+  sensor_doubt: {set_qmax: conservative, alarm: AL-06}
+  no_silent_overflow: true
+audit:
+  log_table: audit_log
+  require_justification: true

@@ -1,0 +1,18 @@
+flowchart TD
+    EV["Evento: chuva intensa no canal"] --> NIV{Nivel >= cota de alerta?}
+    NIV -->|nao| MON["Monitoramento normal (EST-0)"]
+    NIV -->|sim| PART{Bomba parte?}
+    PART -->|sim| OP["Operacao EST-3 com SET-QMAX"]
+    PART -->|nao| FALHA{Causa da falha}
+    FALHA -->|energia| EN{Baterias seguram?}
+    EN -->|sim, 30 min| AG["Aguarda rede; COC aciona concessionaria"]
+    EN -->|nao| GEN["Gerador movel + Defesa Civil alertada"]
+    FALHA -->|obstrucao| TR["Ciclo de desbloqueio + equipe NR-10"]
+    FALHA -->|mecanica/eletrica| MOB["Bomba movel no garfo DN300 em <= 2 h"]
+    FALHA -->|comunicacao| OFF["Operacao offline-first; sirene local; patrulha"]
+    OP --> GAL{Galeria saturada > 85%?}
+    GAL -->|sim| R3["R3: f_max = 30 Hz + AL-05 + Defesa Civil"]
+    GAL -->|nao| OK["Alivio da cheia; registro no COC"]
+    R3 --> PIS{"Piscinao > 90%?"}
+    PIS -->|sim| R4["R4: redirecionar descarga + alerta"]
+    PIS -->|nao| OK2["Continua com vazao reduzida"]

@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: HYDRIKALL Orchestration API
+  version: "1.0"
+  description: Telemetria, setpoints e comandos com confirmacao e auditoria.
+servers:
+  - url: https://${API_HOST}/v1
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://${AUTH_HOST}/token
+          scopes:
+            telemetry:read: consultar telemetria
+            setpoints:write: enviar setpoints
+            commands:write: enviar comandos
+  schemas:
+    TelemetryPoint:
+      type: object
+      properties:
+        time: {type: string, format: date-time}
+        site: {type: string}
+        tag: {type: string, example: LT-101}
+        value: {type: number, nullable: true}
+        value_text: {type: string, nullable: true, example: EST-3}
+        quality: {type: integer, minimum: 0, maximum: 2}
+paths:
+  /telemetry:
+    get:
+      summary: Consulta de telemetria por periodo e tag
+      security: [{oauth2: [telemetry:read]}]
+      parameters:
+        - {name: site, in: query, schema: {type: string}}
+        - {name: tag, in: query, schema: {type: string}}
+        - {name: from, in: query, required: true, schema: {type: string, format: date-time}}
+        - {name: to, in: query, required: true, schema: {type: string, format: date-time}}
+      responses:
+        "200":
+          description: Lista de pontos
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/TelemetryPoint"}
+  /stations/{id}/state:
+    get:
+      summary: Estado atual (EST-x, alarmes ativos, SET-QMAX)
+      security: [{oauth2: [telemetry:read]}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses:
+        "200": {description: Estado da estacao}
+  /stations/{id}/setpoints:
+    post:
+      summary: Envia SET-QMAX (TTL maximo 15 min)
+      security: [{oauth2: [setpoints:write]}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [set_qmax, rule_id, justification]
+              properties:
+                set_qmax: {type: number, minimum: 0, maximum: 1.13}
+                rule_id: {type: string, enum: [R1, R2, R3, R4, R5, R6]}
+                justification: {type: string}
+      responses:
+        "202": {description: "Setpoint aceito; confirmacao via /commands/{id}"}
+  /stations/{id}/commands:
+    post:
+      summary: Comando com confirmacao de execucao (auditoria obrigatoria)
+      security: [{oauth2: [commands:write]}]
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses:
+        "202": {description: "Comando enfileirado; resultado em /commands/{cid}"}
+  /commands/{cid}:
+    get:
+      summary: Confirmacao de execucao de comando
+      security: [{oauth2: [commands:write]}]
+      parameters: [{name: cid, in: path, required: true, schema: {type: string}}]
+      responses:
+        "200": {description: Status executed | failed | expired}

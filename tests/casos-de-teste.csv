@@ -1,0 +1,13 @@
+tc_id,fase,titulo,precondicao,procedimento,criterio_aceite,requisito,status
+TC-01,FAT,Curva da bomba,Banco de ensaio disponivel,"Ensaiar 5 pontos entre 0,7xQnom e 1,2xQnom","Cada ponto dentro de +/-5% da curva H_bomba(Q)",RF-02,planejado
+TC-02,FAT,Estanqueidade,Imersao pressurizada,Imersao 24 h,"Zero infiltracao; MT-101 inativo",RNF-01,planejado
+TC-03,FAT,Logica basica do CLP,Firmware carregado,Simular niveis e percorrer EST-0 a EST-5,"Todas as transicoes conforme docs/02 secao 4","RF-01;RF-05",planejado
+TC-04,FAT,Isolacao eletrica,Motor desconectado do VFD,Megger 500 V cc nos enrolamentos,">= 100 Mohm",RNF-04,planejado
+TC-05,SAT,Failover de comunicacao,Estacao em operacao,Desligar LTE-M durante operacao,Failover LoRaWAN < 60 s sem perda de controle,RF-06,planejado
+TC-06,SAT,Buffer e reenvio,Nuvem alcancavel,Manter sem link 24 h; religar,100% dos dados entregues sem duplicatas,"RF-03;RF-05",planejado
+TC-07,SAT,Sem transbordamento silencioso,FMEA mapeado,Induzir cada falha do FMEA,Sempre ha alarme local visivel/audivel,RNF-01,planejado
+TC-08,FAT,Protecoes eletricas,Quadro energizado em banco,Injetar faltas simuladas,DR SPD e sobrecarga atuam conforme projeto,RNF-04,planejado
+TC-09,SAT,Parada de emergencia,Pessoal treinado NR-10,Acionar S1 e botao remoto,"Cat. 0 em <= 2,00 s","RF-08;RNF-04",planejado
+TC-10,SAT,Rotacao alinhamento e baseline,Estacao inundada ate submergencia minima,Partidas curtas + medir vibracao e corrente,"Rotacao correta; vibracao <= 2,8 mm/s","RF-02;RF-07",planejado
+TC-11,SAT,Partida assistida em niveis,3 cotas de lammina,Partir em cota baixa media e alerta,"Partida em todas; corrente <= 1,2x nominal",RNF-03,planejado
+TC-12,SAT,Boias de emergencia,C bipolar preparado,Forcar LSH-101 e LSL-101,Partida/bloqueio mecanicos funcionam sem CLP,RF-04,planejado

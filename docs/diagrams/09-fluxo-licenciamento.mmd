@@ -1,0 +1,17 @@
+flowchart TD
+    INI["Caracterizacao do empreendimento<br/>(porte, local, APP)"] --> ENQ{Enquadramento junto ao orgao licenciador [A VALIDAR]}
+    ENQ -->|grande porte| EIA["EIA/RIMA"]
+    ENQ -->|porte medio| RAS["RAS / estudo simplificado"]
+    ENQ -->|pequeno porte| FS["Formulacao simplificada"]
+    EIA --> LP["Licenca Previa (LP)"]
+    RAS --> LP
+    FS --> LP
+    LP --> OUT["Requerimento de outorga na agencia de bacia<br/>(vazao maxima, condicoes de lancamento)"]
+    LP --> EXEC["Projeto executivo PE-01 a PE-07 (F12)"]
+    OUT --> EXEC
+    EXEC --> LI["Licenca de Instalacao (LI) + plano de controle ambiental"]
+    LI --> OBRA["Obra + gestao de residuos (F13/F14)"]
+    OBRA --> SAT["SAT e comissionamento concluidos"]
+    SAT --> LO["Licenca de Operacao (LO)"]
+    LO --> OPE["Operacao com monitoramento<br/>(FIT-101 e LT-101 reportados a agencia)"]
+    OPE --> REN["Renovacoes conforme vigencias [A VALIDAR]"]

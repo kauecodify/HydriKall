@@ -1,0 +1,26 @@
+id,item,descricao,quantidade,unidade,especificacao_minima,tag_relacionada,estimativa_custo_relativo
+BOM-01,Bomba submersivel axial helicoidal,Motor blindado IP68 132 kW rotor aberto 3 pas,1,un,Vedacao dupla SiC/SiC; balanceamento G6.3 (ISO 1940-1 - VERIFICAR EDICAO VIGENTE),M-101,30%
+BOM-02,Inversor de frequencia,132 kVA 380 V filtro du/dt Modbus RTU,1,un,Icu conforme memorial (>= 25 kA upstream),VFD-101,8%
+BOM-03,CLP compacto,16 DI 12 DO 6 AI 2 AO watchdog 500 ms,1,un,IEC 61131-3 ST,CLP,5%
+BOM-04,Quadro eletrico QDF,IP54 na parede superior do canal,1,un,IEC 61439 - VERIFICAR EDICAO VIGENTE,QDF,6%
+BOM-05,Disjuntor geral caixa moldada,250 A Icu 25 kA,1,un,IEC 60947-2 - VERIFICAR EDICAO VIGENTE,SG,2%
+BOM-06,DDR 4P,300 mA seletivo,1,un,IEC 60364 - VERIFICAR EDICAO VIGENTE,DR,1%
+BOM-07,DPS classe I + II,"12,5 kA / 40 kA coordenado",1,conj,IEC 61643 - VERIFICAR EDICAO VIGENTE,DPS,1%
+BOM-08,Banco LiFePO4,48 V 200 Ah + carregador + ATS cc,1,conj,Autonomia 30 min a 30 Hz,BAT,6%
+BOM-09,Radar FMCW de nivel,0-10 m sem contato,1,un,Imune a espuma,LT-101,2%
+BOM-10,Transdutor de pressao,0-10 mCA submersivel,1,un,4-20 mA,LT-102,1%
+BOM-11,Boias de nivel,LSH-101 alta e LSL-101 baixa,2,un,Contato seco fail-safe,LSH-101/LSL-101,1%
+BOM-12,Magtrimetro,DN800 0-2 m3/s,1,un,4-20 mA,FIT-101,4%
+BOM-13,Sensor de vibracao,0-50 mm/s 4-20 mA,1,un,ISO 10816,VT-101,1%
+BOM-14,PT100 dupla,Enrolamentos + camara de oleo,2,un,3 fios classe A,TT-101/TT-102,1%
+BOM-15,Sensor de umidade de oleo,Contato seco,1,un,Selo mecanico duplo,MT-101,1%
+BOM-16,Pre-triturador,Rotor duplo 3 kW IP68 reversao automatica,1,un,Aco inox,TRIT,5%
+BOM-17,Grade inclinada,Inox 304 abertura 25 mm 60 graus,1,un,"v_approach <= 0,600 m/s",GR,3%
+BOM-18,Valvula de retencao borboleta DN800,Com contrapeso e amortecedor,1,un,K=2.5,RET,3%
+BOM-19,Duto de recalque DN800,Aco L=120 m juntas flangeadas,1,lot,Pintura anticorrosiva [A VALIDAR classe],DUT,7%
+BOM-20,Gateway LoRaWAN + LTE-M,Dual link failover automatico,1,un,Antenas externas x2,L3,3%
+BOM-21,LEDs de status IP67,Verde/ambar/vermelho visiveis da via,1,conj,Comando por EST-x,LED,1%
+BOM-22,IHM local,"4,3 polegadas, modo manual com senha",1,un,Historico 30 dias,IHM,1%
+BOM-23,Guias coulisse de remocao,Aco inox para guindaste,1,conj,Sem mergulhador,MEC,2%
+BOM-24,Malha de aterramento,"4 hastes 16 mm x 2,4 m + condutores",1,lot,R <= 10 ohm,E1,1%
+BOM-25,Botao de emergencia,NGT local + remoto cat 0,2,un,NR-10,S1,1%
